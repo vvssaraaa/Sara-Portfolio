@@ -1,5 +1,21 @@
-/* Girly cyberpunk pixel theme: deep plum base, hot pink, with lavender and cyan used sparingly. */
-@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+@font-face {
+  font-family: 'GhostTheory';
+  src: url('./assets/fonts/Ghost%20theory%202.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BelgianoSerif';
+  src: url('./assets/fonts/Belgiano%20Serif%202.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap');
 
 :root {
   --bg: oklch(0.16 0.035 315);
@@ -13,14 +29,22 @@
   --cyan: oklch(0.85 0.12 200);
   --on-pink: oklch(0.15 0.03 315);
   --shadow: 4px 4px 0 color-mix(in oklab, var(--fg) 9%, transparent);
+
   --pixel: 'Silkscreen', monospace;
-  --display: 'Dela Gothic One', sans-serif;
+--display: 'GhostTheory', sans-serif;
+--body: 'BelgianoSerif', serif;
 }
+
+* { box-sizing: border-box; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0; font-family: 'Space Grotesk', sans-serif; line-height: 1.6; color: var(--fg); background: var(--bg);
+  margin: 0;
+  font-family: var(--body);
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
   background-image: radial-gradient(color-mix(in oklab, var(--fg) 4%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
 }
