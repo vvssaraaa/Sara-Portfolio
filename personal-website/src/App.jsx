@@ -6,10 +6,11 @@ const nav = [["About", "#about"], ["Projects", "#projects"], ["Experience", "#ex
 
 const eyebrow = "font-mono text-xs uppercase tracking-[0.2em] text-primary";
 const heading = "font-display text-4xl uppercase tracking-wide sm:text-5xl";
-const pill = "rounded-full border border-input px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground";
-const btn = "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors";
+const pill = "rounded-full border border-border bg-background/80 px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-foreground";
+const btn = "inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors";
 const btnPrimary = `${btn} bg-primary text-primary-foreground hover:bg-primary/85`;
 const btnOutline = `${btn} border border-primary/60 hover:bg-accent`;
+const cardLink = "inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-background/80 px-4 py-2 text-sm font-bold text-foreground shadow-sm transition-[transform,background-color,border-color,box-shadow] hover:-translate-y-0.5 hover:border-primary hover:bg-accent hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 const projectList = [...projects, ...teamProjects];
 const featuredProjects = projectList.filter((project) => project.featured);
 const sideBySideProjects = projectList.filter((project) => !project.featured && project.videoLayout === "native-left");
@@ -144,7 +145,7 @@ function ProjectCard({ p, n, featured = false, wide = false, onOpenDemo }) {
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             {p.category && (
-              <p className={`mb-2 inline-flex rounded-full border px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] ${featured ? "border-primary/50 bg-primary/10 text-primary" : "border-border text-muted-foreground"}`}>
+              <p className="mb-2 inline-flex rounded-full border border-border bg-background/80 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-foreground">
                 {featured ? `Featured · ${p.category}` : p.category}
               </p>
             )}
@@ -155,20 +156,20 @@ function ProjectCard({ p, n, featured = false, wide = false, onOpenDemo }) {
         <p className="text-sm leading-relaxed text-muted-foreground">{p.text}</p>
         {p.mine && <p className="border-l-2 border-primary pl-3 text-sm leading-relaxed">{p.mine}</p>}
         <Tags tags={p.tags} />
-        <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${featured ? "mt-auto pt-1" : "pt-1"}`}>
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
           {p.link ? (
-            <a href={p.link} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
-              <Github className="h-4 w-4" aria-hidden="true" /> View code
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <a href={p.link} target="_blank" rel="noopener" className={cardLink}>
+              <Github className="h-4 w-4 text-primary" aria-hidden="true" /> View code
+              <ArrowUpRight className="h-4 w-4 text-primary" aria-hidden="true" />
               <span className="sr-only"> for {p.title}</span>
             </a>
           ) : !p.report ? (
             <span className="font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground">Code not public</span>
           ) : null}
           {p.report && (
-            <a href={p.report} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
-              <FileText className="h-4 w-4" aria-hidden="true" /> Read report
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <a href={p.report} target="_blank" rel="noopener" className={cardLink}>
+              <FileText className="h-4 w-4 text-primary" aria-hidden="true" /> Read report
+              <ArrowUpRight className="h-4 w-4 text-primary" aria-hidden="true" />
               <span className="sr-only"> for {p.title}</span>
             </a>
           )}
@@ -214,7 +215,7 @@ export default function App() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/75 via-background/45 to-background/80" aria-hidden="true" />
           <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-16">
             <div className="min-w-0">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Hello, I'm</p>
+              <p className="font-mono text-xs uppercase tracking-[0.5em] text-primary">Hello, I'm</p>
               <h1 className="mt-2 font-display text-4xl uppercase leading-[1.05] tracking-wide sm:text-5xl lg:text-6xl">
                 Sara Mohammedi
               </h1>
@@ -224,7 +225,7 @@ export default function App() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#projects" className={btnPrimary}>See my projects</a>
-                <a href={profile.github} target="_blank" rel="noopener" className={btnOutline}><Github className="h-4 w-4" aria-hidden="true" /> GitHub</a>
+                <a href={profile.github} target="_blank" rel="noopener" className={btnOutline}><Github className="h-5 w-5" aria-hidden="true" /> GitHub</a>
               </div>
             </div>
 
