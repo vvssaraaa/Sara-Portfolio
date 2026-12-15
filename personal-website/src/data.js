@@ -3,7 +3,6 @@
 
 export const profile = {
   name: "Sara Mohammedi",
-  lead: "Final-year computer science student in Oslo. I build practical software with Java, C#, .NET and React, and I'm looking for internship and junior developer roles.",
   github: "https://github.com/vvssaraaa",
   linkedin: "https://www.linkedin.com/in/sara-mohammedi-05a09a345/",
   email: "saratextbx@gmail.com",
@@ -17,11 +16,11 @@ export const hackathon = {
 
 export const about = {
   professional: [
-    "I'm a final-year B.Sc. student at Oslo Metropolitan University. I'm interested in software development and in solving problems with technology.",
-    "I learn best by building, so I take on side projects and join hackathons whenever I can. Right now I'm learning more about TypeScript, Kotlin, and reading up on AI and machine learning.",
+    "I'm a final-year B.Sc. Computer Science student at Oslo Metropolitan University, interested in product development and project managament.",
+    "I learn by building side projects, join hackathons, and explore new tools. Lately, I've been learning TypeScript and Kotlin, and reading more about AI.",
   ],
   personal: [
-    "I read and write a lot, lift weights, and balance it out with yin yoga. I like anime, video games and manga, and I'll happily go down a rabbit hole on a random topic.",
+    "Outside of coding, I enjoy reading and writing, strength training and yoga. I'm also into anime, video games, and manga",
   ],
 };
 

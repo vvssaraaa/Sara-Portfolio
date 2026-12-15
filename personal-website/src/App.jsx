@@ -21,11 +21,10 @@ const interests = [
   { label: "Coding", Icon: Code2 },
   { label: "Reading", Icon: BookOpen },
   { label: "Writing", Icon: PenLine },
-  { label: "Weight training", Icon: Dumbbell },
   { label: "Yin yoga", Icon: Flower2 },
-  { label: "Pilates", Icon: Dumbbell },
+  { label: "Weight training", Icon: Dumbbell },
   { label: "Anime", Icon: Clapperboard },
-  { label: "Video games", Icon: Gamepad2 },
+  { label: "Gaming", Icon: Gamepad2 },
   { label: "Manga", Icon: BookMarked },
 ];
 
@@ -220,7 +219,6 @@ export default function App() {
                 Sara Mohammedi
               </h1>
               <p className="mt-2 text-base font-semibold text-primary sm:text-lg">Software developer</p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">{profile.lead}</p>
               <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest">
                 <MapPin className="h-4 w-4 text-primary" aria-hidden="true" /> Based in Oslo, Norway
               </p>
@@ -233,18 +231,25 @@ export default function App() {
             <aside id="about" className="scroll-mt-20 rounded-2xl border border-primary/35 bg-card/85 p-5 shadow-xl shadow-black/20 backdrop-blur-md sm:p-7">
               <p className={eyebrow}>Get to know me</p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-wide sm:text-4xl">About me</h2>
-              <div className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {[...about.professional, ...about.personal].map((t) => <p key={t}>{t}</p>)}
+              <div className="mt-5">
+                <p className="mb-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-primary">My story</p>
+                <div className="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {[...about.professional, ...about.personal].map((t) => <p key={t}>{t}</p>)}
+                </div>
+              </div>
+              <div className="mt-5 rounded-xl border border-primary/45 bg-primary/10 px-4 py-3 sm:px-5 sm:py-4">
+                <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-primary">Currently looking for</p>
+                <p className="mt-1 font-display text-lg uppercase tracking-wide text-foreground sm:text-xl">Internship and junior developer roles</p>
               </div>
               <div className="mt-6 border-t border-border pt-5">
                 <p className="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-primary">Things I enjoy</p>
                 <ul aria-label="Interests" className="flex flex-wrap gap-2">
-                {interests.map(({ label, Icon }) => (
-                  <li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs text-foreground sm:text-sm">
-                    <Icon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                    {label}
-                  </li>
-                ))}
+                  {interests.map(({ label, Icon }) => (
+                    <li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs text-foreground sm:text-sm">
+                      <Icon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                      {label}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </aside>
