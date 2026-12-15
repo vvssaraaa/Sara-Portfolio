@@ -27,9 +27,10 @@ export const about = {
 
 export const experience = {
   "Student roles": [
-    { when: "Jan 2026 – now", role: "Student assistant", org: "Orakel" },
     { when: "Aug 2024 – now", role: "Student representative", org: "" },
+    { when: "Jan 2026 – now", role: "Student assistant", org: "Orakel" },
     { when: "Aug 2026 – now", role: "Coordinator", org: "Orakel" },
+    { when: "Jan 2027 – now", role: "Student Ambassador", org: "Oslomet" },
   ],
   "Work experience": [
     { when: "Feb 2024 – now", role: "Airport security", org: "Avarn" },
@@ -39,7 +40,7 @@ export const experience = {
   "Volunteering and organizations": [
     { when: "", role: "Founding member", org: "DITIO" },
     { when: "", role: "Event committee member", org: "DITIO" },
-    { when: "", role: "Leader, upcoming Women in Tech committee", org: "DITIO" },
+    { when: "", role: "Leader, Women in Tech committee", org: "DITIO" },
     { when: "", role: "Volunteer", org: "JavaZone" },
   ],
 };
