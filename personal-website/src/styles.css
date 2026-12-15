@@ -101,7 +101,8 @@ nav a:hover { color: var(--fg); text-decoration: none; }
 .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.25rem, 8vw, 3.75rem); line-height: 1.15; }
 .lead { margin-top: 1.25rem; max-width: 36rem; font-size: 1rem; }
 .player { padding: 1.25rem; width: 100%; max-width: 300px; margin: 0 auto; font-size: 0.875rem; display: grid; gap: 1rem; }
-.avatar { display: grid; place-items: center; height: 8rem; background: var(--muted-bg); border: 1px solid var(--border); font-family: var(--display); font-size: 2.25rem; color: color-mix(in oklab, var(--pink) 80%, transparent); }
+.avatar { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: var(--muted-bg); border: 1px solid var(--border); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
 .stats { display: grid; gap: 0.6rem; }
 .stats div { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 0.75rem; }
 .stats dd { display: flex; align-items: center; gap: 0.5rem; }

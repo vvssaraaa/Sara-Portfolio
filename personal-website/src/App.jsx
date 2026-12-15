@@ -2,6 +2,7 @@ import {
   profile, hackathon, about, experience, projects, teamProjects,
   technicalSkills, softSkills, beyond, stats,
 } from './data.js'
+import cvPhoto from './assets/cv bilde.png'
 
 // Small inline icons, so no icon library is needed.
 const paths = {
@@ -97,7 +98,9 @@ export default function App() {
 
           <aside className="card player">
             <p className="pixel tiny muted">PLAYER 01</p>
-            <div className="avatar">SM</div>
+            <div className="avatar">
+              <img src={cvPhoto} alt="Sara Mohammedi" />
+            </div>
             <p><span className="pixel tiny muted">CLASS </span>Developer · Pilates instructor</p>
             <dl className="stats">
               {stats.map((s) => (
