@@ -1,5 +1,6 @@
-// Portfolio content. Photos: put files in public/images/ and use paths like "/images/javapunk.png".
-// An empty photo shows a placeholder card.
+// Public files live under public/ and use the Vite base path for deployment.
+
+const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 export const profile = {
   name: "Sara Mohammedi",
@@ -47,7 +48,7 @@ export const experience = {
 export const projects = [
   {
     title: "Mystic Hours", photo: "",
-    video: "/videos/mystic-hours-demo.mp4",
+    video: publicAsset("videos/mystic-hours-demo.mp4"),
     videoLayout: "native-left",
     category: "Personal project",
     tags: "Kotlin, Jetpack Compose",
@@ -56,7 +57,7 @@ export const projects = [
   },
   {
     title: "Bloom Budget", photo: "",
-    video: "/videos/bloom-budget-demo.mp4",
+    video: publicAsset("videos/bloom-budget-demo.mp4"),
     videoLayout: "cover",
     category: "Personal project",
     tags: "HTML, CSS, React",
@@ -65,7 +66,7 @@ export const projects = [
   },
   {
     title: "Concert Ticket Verifier", photo: "",
-    video: "/videos/concert-tickets-demo.mp4",
+    video: publicAsset("videos/concert-tickets-demo.mp4"),
     category: "Project",
     tags: "HTML, CSS, JavaScript, Java, Spring Boot, REST API",
     text: "A concert ticket verification web app with a login page and ID checker. Users sign in and verify ticket IDs through REST API requests",
@@ -75,7 +76,7 @@ export const projects = [
 export const teamProjects = [
   {
     title: "Javapunk Code Runners", photo: "",
-    video: "/videos/javapunk-demo.mp4",
+    video: publicAsset("videos/javapunk-demo.mp4"),
     videoLayout: "fill-left",
     category: "Team project",
     featured: true,
@@ -87,7 +88,7 @@ export const teamProjects = [
   {
     title: "Norway hydropower and grid headroom visualizer", photo: "",
     layout: "three-up",
-    video: "/videos/hydropower-demo.mp4",
+    video: publicAsset("videos/hydropower-demo.mp4"),
     videoLayout: "cover",
     category: "Team · Hackathon",
     tags: "Python, React, TypeScript",
@@ -97,7 +98,7 @@ export const teamProjects = [
   {
     title: "TDDxLLM", photo: "",
     layout: "three-up",
-    report: "/tddxllm-report.pdf",
+    report: publicAsset("tddxllm-report.pdf"),
     category: "Team · Research project",
     research: true,
     tags: "LLMs, test generation, Python, PyTest",
@@ -106,7 +107,7 @@ export const teamProjects = [
   },
   {
     title: "MedBuddy", photo: "",
-    video: "/videos/med-buddy-demo.mp4",
+    video: publicAsset("videos/med-buddy-demo.mp4"),
     videoLayout: "native-left",
     category: "Team · Hackathon",
     tags: "React, Ollama",
