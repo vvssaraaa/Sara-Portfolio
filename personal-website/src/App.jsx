@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookMarked, BookOpen, Clapperboard, Code2, Dumbbell, FileText, FlaskConical, Flower2, Gamepad2, Github, Linkedin, Mail, MapPin, PenLine, Trophy } from "lucide-react";
+import { ArrowUpRight, BookMarked, BookOpen, Clapperboard, Code2, Dumbbell, FileText, Flower2, Gamepad2, Github, Linkedin, Mail, MapPin, PenLine, Trophy } from "lucide-react";
 import { about, experience, hackathon, profile, projects, softSkills, teamProjects, technicalSkills } from "./data.js";
 
 const nav = [["About", "#about"], ["Projects", "#projects"], ["Experience", "#experience"], ["Skills", "#skills"], ["Contact", "#contact"]];
@@ -11,12 +11,11 @@ const btnPrimary = `${btn} bg-primary text-primary-foreground hover:bg-primary/8
 const btnOutline = `${btn} border border-primary/60 hover:bg-accent`;
 const projectList = [...projects, ...teamProjects];
 const featuredProjects = projectList.filter((project) => project.featured);
-const sideBySideProjects = projectList.filter((project) => project.videoLayout === "native-left");
-const threeUpProjects = projectList.filter((project) => project.layout === "three-up");
-const otherProjects = projectList.filter((project) => (
-  !project.featured && project.videoLayout !== "native-left" && project.layout !== "three-up"
-));
-const allProjects = [...featuredProjects, ...sideBySideProjects, ...threeUpProjects, ...otherProjects];
+const sideBySideProjects = projectList.filter((project) => !project.featured && project.videoLayout === "native-left");
+const researchProjects = projectList.filter((project) => !project.featured && project.research);
+const otherProjects = projectList.filter((project) => !project.featured && project.videoLayout !== "native-left" && !project.research);
+const regularProjects = [...sideBySideProjects, ...otherProjects];
+const allProjects = [...featuredProjects, ...regularProjects, ...researchProjects];
 const interests = [
   { label: "Coding", Icon: Code2 },
   { label: "Reading", Icon: BookOpen },
@@ -31,10 +30,17 @@ const interests = [
 const Spark = () => <span className="text-primary" aria-hidden="true">✦</span>;
 
 /** Shows a photo or demo video, with a placeholder when neither is available. */
-function Photo({ src, video, alt, label, className, fillVideo = false, naturalVideo = false, coverVideo = false, research = false }) {
+function Photo({ src, video, alt, label, className, fillVideo = false, naturalVideo = false, coverVideo = false, research = false, uniform = false }) {
+  if (video && uniform) {
+    return (
+      <div className={`relative aspect-[16/10] w-full overflow-hidden bg-card ${className}`}>
+        <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-contain" />
+      </div>
+    );
+  }
   if (video && naturalVideo) {
     return (
-      <div className={`relative aspect-[9/16] w-full overflow-hidden ${className}`}>
+      <div className={`relative aspect-[187/427] w-full overflow-hidden ${className}`}>
         <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-cover" />
       </div>
     );
@@ -61,7 +67,12 @@ function Photo({ src, video, alt, label, className, fillVideo = false, naturalVi
       <div className={`grid aspect-[16/10] w-full place-items-center bg-gradient-to-br from-secondary via-card to-accent/40 p-6 text-center ${className}`}>
         <div className="max-w-sm">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-primary/40 bg-primary/10">
-            <FlaskConical className="h-7 w-7 text-primary" aria-hidden="true" />
+            <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+              <path fill="#3776AB" d="M16 2C11 2 9 2 8 4 7 5 7 7 7 9h10v2H6c-3 0-4 2-4 5s1 5 4 5h3v-3c0-2 2-4 4-4h7c2 0 4-2 4-4V6c0-3-3-4-8-4Z" />
+              <circle cx="12" cy="6" r="1" fill="white" />
+              <path fill="#FFD43B" d="M16 30c5 0 7 0 8-2 1-1 1-3 1-5H15v-2h11c3 0 4-2 4-5s-1-5-4-5h-3v3c0 2-2 4-4 4h-7c-2 0-4 2-4 4v4c0 3 3 4 8 4Z" />
+              <circle cx="20" cy="26" r="1" fill="white" />
+            </svg>
           </span>
           <p className="mt-4 font-mono text-sm uppercase tracking-[0.18em] text-primary">Research project</p>
           <p className="mt-2 font-display text-3xl uppercase leading-tight text-foreground sm:text-4xl">{label}</p>
@@ -87,23 +98,23 @@ function Tags({ tags, className = "" }) {
   );
 }
 
-function ProjectCard({ p, n, featured = false }) {
+function ProjectCard({ p, n, featured = false, wide = false }) {
   const fillVideo = p.videoLayout === "fill-left";
   const naturalVideo = p.videoLayout === "native-left";
   const coverVideo = p.videoLayout === "cover";
-  const cardLayout = featured || fillVideo
+  const cardLayout = featured || fillVideo || wide
     ? "col-span-full lg:grid lg:grid-cols-[1.25fr_1fr]"
     : naturalVideo
-    ? "lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"
-    : "";
+      ? "lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"
+      : "";
   const mediaLayout = p.video
     ? naturalVideo ? "mx-auto w-full max-w-[260px] lg:mx-0" : ""
-    : featured
-      ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-80"
+    : featured || wide
+      ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-64"
       : "aspect-[16/10]";
 
   return (
-    <article className={`flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/60 ${featured ? "border-primary/40 ring-1 ring-primary/20" : ""} ${cardLayout}`}>
+    <article className={`scroll-mt-20 flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/60 ${featured ? "border-primary/40 ring-1 ring-primary/20" : ""} ${cardLayout}`}>
       <Photo src={p.photo} video={p.video} alt={`Demo video for ${p.title}`} label={p.title} className={mediaLayout} fillVideo={fillVideo} naturalVideo={naturalVideo} coverVideo={coverVideo} research={p.research} />
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
@@ -120,7 +131,7 @@ function ProjectCard({ p, n, featured = false }) {
         <p className="text-sm leading-relaxed text-muted-foreground">{p.text}</p>
         {p.mine && <p className="border-l-2 border-primary pl-3 text-sm leading-relaxed">{p.mine}</p>}
         <Tags tags={p.tags} />
-        <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${naturalVideo ? "pt-1" : "mt-auto pt-1"}`}>
+        <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${featured ? "mt-auto pt-1" : "pt-1"}`}>
           {p.link ? (
             <a href={p.link} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
               <Github className="h-4 w-4" aria-hidden="true" /> View code
@@ -219,16 +230,14 @@ export default function App() {
                 <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} />
               ))}
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_1.1fr]">
-              {threeUpProjects.map((p) => (
-                <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} />
-              ))}
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {otherProjects.map((p) => (
                 <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} />
               ))}
             </div>
+            {researchProjects.map((p) => (
+              <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} wide />
+            ))}
           </div>
 
           <div className="mt-10 flex flex-col gap-4 rounded-xl border border-primary/70 bg-primary/10 p-6 ring-2 ring-primary/30 shadow-lg shadow-primary/10 sm:flex-row sm:items-center sm:gap-6 sm:p-8">

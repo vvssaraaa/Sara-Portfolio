@@ -65,11 +65,11 @@ export const projects = [
     text: "A gamified budgeting web app with a forest theme. Students add and delete transactions, edit a saving quest and track money spent.",
   },
   {
-    title: "Concert ticket verification", photo: "",
+    title: "Concert Ticket Verifier", photo: "",
     video: "/videos/concert-tickets-demo.mp4",
     category: "Project",
-    tags: "Java, Spring Boot, HTML, CSS",
-    text: "A Spring Boot application for verifying concert tickets.",
+    tags: "HTML, CSS, JavaScript, Java, Spring Boot, REST API",
+    text: "A concert ticket verification web app with a login page and ID checker. Users sign in and verify ticket IDs through REST API requests",
   },
 ];
 
@@ -106,16 +106,7 @@ export const teamProjects = [
     mine: "I was project lead, contributed to test generation and result analysis, and wrote the full report.",
   },
   {
-    title: "Yoga studio website", photo: "",
-    layout: "three-up",
-    video: "/videos/zen-yoga-demo.mp4",
-    videoLayout: "cover",
-    category: "Team project",
-    tags: "HTML, CSS",
-    text: "Group project in an intro web development course. I helped design and build the creative site.",
-  },
-  {
-    title: "Med Buddy", photo: "",
+    title: "MedBuddy", photo: "",
     video: "/videos/med-buddy-demo.mp4",
     videoLayout: "native-left",
     category: "Team · Hackathon",
@@ -136,7 +127,7 @@ export const technicalSkills = {
 export const softSkills = [
   "Leadership and team coordination",
   "Communication and teaching",
-  "Staying calm under pressure",
+  "Problem solving",
   "Attention to detail and responsibility",
   "Event planning and organizing",
   "Strategic thinking and decision-making",
