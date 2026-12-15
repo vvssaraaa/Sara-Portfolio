@@ -207,7 +207,7 @@ export default function App() {
         {/* Landing */}
         <section className="relative isolate overflow-hidden border-b border-border">
           <img
-            src="/images/floral-garden-background.webp"
+            src={`${import.meta.env.BASE_URL}images/floral-garden-background.webp`}
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_58%] opacity-25"
