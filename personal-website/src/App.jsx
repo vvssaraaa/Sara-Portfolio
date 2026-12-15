@@ -160,11 +160,16 @@ export default function App() {
       <main id="top">
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-border">
-          <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-4 select-none whitespace-nowrap text-center font-display text-[clamp(5rem,20vw,15rem)] uppercase leading-none text-secondary">Developer</p>
-          <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 pb-14 pt-28 sm:pt-36 lg:grid-cols-2 lg:items-end lg:gap-8">
+          <img
+            src="/images/floral-garden-background.webp"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_58%] opacity-20"
+          />
+          <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-14 pt-20 sm:pt-28">
             <div className="min-w-0">
-              <p className="font-script text-5xl text-primary sm:text-6xl">Hello, I'm</p>
-              <h1 className="mt-1 font-display text-5xl uppercase leading-[1.05] tracking-wide sm:text-6xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Hello, I'm</p>
+              <h1 className="mt-2 font-display text-4xl uppercase leading-[1.05] tracking-wide sm:text-5xl">
                 Sara Mohammedi
               </h1>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">{profile.lead}</p>
@@ -176,11 +181,6 @@ export default function App() {
                 <a href={profile.github} target="_blank" rel="noopener" className={btnOutline}><Github className="h-4 w-4" aria-hidden="true" /> GitHub</a>
               </div>
             </div>
-            <ul className="space-y-4 text-base sm:text-lg lg:pb-4 lg:pl-6">
-              {["Final-year B.Sc. in computer science", "Java, C#, .NET and React", "Hackathon winner 2025", "Open to internships and junior roles"].map((t) => (
-                <li key={t} className="flex gap-3"><Spark /> {t}</li>
-              ))}
-            </ul>
           </div>
         </section>
 
