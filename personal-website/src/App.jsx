@@ -1,223 +1,319 @@
-import {
-  profile, hackathon, about, experience, projects, teamProjects,
-  technicalSkills, softSkills, beyond, stats,
-} from './data.js'
-import cvPhoto from './assets/cv bilde.png'
+import { ArrowUpRight, BookMarked, BookOpen, Clapperboard, Code2, Dumbbell, FileText, FlaskConical, Flower2, Gamepad2, Github, Linkedin, Mail, MapPin, PenLine, Trophy } from "lucide-react";
+import { about, experience, hackathon, profile, projects, softSkills, teamProjects, technicalSkills } from "./data.js";
 
-// Small inline icons, so no icon library is needed.
-const paths = {
-  github: 'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22',
-  linkedin: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
-  mail: 'M4 4h16v16H4zM22 6l-10 7L2 6',
-  star: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
-}
-const Icon = ({ name }) => (
-  <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={paths[name]} />
-  </svg>
-)
+const nav = [["About", "#about"], ["Projects", "#projects"], ["Experience", "#experience"], ["Skills", "#skills"], ["Contact", "#contact"]];
 
-const Label = ({ children }) => <p className="label"><span className="dot" />{children}</p>
+const eyebrow = "font-mono text-xs uppercase tracking-[0.2em] text-primary";
+const heading = "font-display text-4xl uppercase tracking-wide sm:text-5xl";
+const pill = "rounded-full border border-input px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground";
+const btn = "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors";
+const btnPrimary = `${btn} bg-primary text-primary-foreground hover:bg-primary/85`;
+const btnOutline = `${btn} border border-primary/60 hover:bg-accent`;
+const projectList = [...projects, ...teamProjects];
+const featuredProjects = projectList.filter((project) => project.featured);
+const sideBySideProjects = projectList.filter((project) => project.videoLayout === "native-left");
+const threeUpProjects = projectList.filter((project) => project.layout === "three-up");
+const otherProjects = projectList.filter((project) => (
+  !project.featured && project.videoLayout !== "native-left" && project.layout !== "three-up"
+));
+const allProjects = [...featuredProjects, ...sideBySideProjects, ...threeUpProjects, ...otherProjects];
+const interests = [
+  { label: "Coding", Icon: Code2 },
+  { label: "Reading", Icon: BookOpen },
+  { label: "Writing", Icon: PenLine },
+  { label: "Weight training", Icon: Dumbbell },
+  { label: "Yin yoga", Icon: Flower2 },
+  { label: "Anime", Icon: Clapperboard },
+  { label: "Video games", Icon: Gamepad2 },
+  { label: "Manga", Icon: BookMarked },
+];
 
-const Section = ({ id, label, title, children }) => (
-  <section id={id} className="wrap sec">
-    <Label>{label}</Label>
-    <h2>{title}</h2>
-    {children}
-  </section>
-)
+const Spark = () => <span className="text-primary" aria-hidden="true">✦</span>;
 
-const Tags = ({ tags }) => (
-  <ul className="tags">{tags.split(', ').map((t) => <li key={t}>{t}</li>)}</ul>
-)
-
-const CodeLink = ({ href }) => (
-  <a className="btn" href={href} target="_blank" rel="noopener"><Icon name="github" /> VIEW CODE</a>
-)
-
-function FeaturedProject({ p }) {
-  return (
-    <article className="card featured">
-      <div>
-        <p className="pixel small pink">★ MAIN QUEST · FEATURED</p>
-        <h3 className="display">{p.title}</h3>
-        <p className="muted">{p.text}</p>
-        {p.mine && <p className="mine">{p.mine}</p>}
+/** Shows a photo or demo video, with a placeholder when neither is available. */
+function Photo({ src, video, alt, label, className, fillVideo = false, naturalVideo = false, coverVideo = false, research = false }) {
+  if (video && naturalVideo) {
+    return (
+      <div className={`relative aspect-[9/16] w-full overflow-hidden ${className}`}>
+        <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-cover" />
       </div>
-      <div className="featured-side">
-        <p className="pixel tiny muted">EQUIPPED</p>
+    );
+  }
+  if (video && fillVideo) {
+    return (
+      <div className={`relative aspect-video w-full bg-black lg:aspect-auto ${className}`}>
+        <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-cover" />
+      </div>
+    );
+  }
+  if (video && coverVideo) {
+    return <video src={video} aria-label={alt} controls preload="metadata" playsInline className={`block h-auto w-full ${className}`} />;
+  }
+  if (video) {
+    return (
+      <div className={`relative aspect-[16/10] w-full bg-black ${className}`}>
+        <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-contain" />
+      </div>
+    );
+  }
+  if (research) {
+    return (
+      <div className={`grid aspect-[16/10] w-full place-items-center bg-gradient-to-br from-secondary via-card to-accent/40 p-6 text-center ${className}`}>
+        <div className="max-w-sm">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-primary/40 bg-primary/10">
+            <FlaskConical className="h-7 w-7 text-primary" aria-hidden="true" />
+          </span>
+          <p className="mt-4 font-mono text-sm uppercase tracking-[0.18em] text-primary">Research project</p>
+          <p className="mt-2 font-display text-3xl uppercase leading-tight text-foreground sm:text-4xl">{label}</p>
+          <p className="mt-3 text-sm leading-relaxed text-foreground sm:text-base">9 local LLMs evaluated across 164 programming tasks</p>
+        </div>
+      </div>
+    );
+  }
+  if (src) return <img src={src} alt={alt} loading="lazy" className={`w-full object-cover ${className}`} />;
+  return (
+    <div className={`relative grid w-full place-items-center overflow-hidden bg-gradient-to-br from-accent to-muted ${className}`}>
+      <span className="px-4 text-center font-display text-2xl uppercase leading-tight tracking-wide text-foreground/25 sm:text-3xl">{label}</span>
+      <span className="absolute bottom-3 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">Photo coming soon</span>
+    </div>
+  );
+}
+
+function Tags({ tags, className = "" }) {
+  return (
+    <ul className={`flex flex-wrap gap-1.5 ${className}`}>
+      {tags.split(", ").map((t) => <li key={t} className={pill}>{t}</li>)}
+    </ul>
+  );
+}
+
+function ProjectCard({ p, n, featured = false }) {
+  const fillVideo = p.videoLayout === "fill-left";
+  const naturalVideo = p.videoLayout === "native-left";
+  const coverVideo = p.videoLayout === "cover";
+  const cardLayout = featured || fillVideo
+    ? "col-span-full lg:grid lg:grid-cols-[1.25fr_1fr]"
+    : naturalVideo
+    ? "lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"
+    : "";
+  const mediaLayout = p.video
+    ? naturalVideo ? "mx-auto w-full max-w-[260px] lg:mx-0" : ""
+    : featured
+      ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-80"
+      : "aspect-[16/10]";
+
+  return (
+    <article className={`flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/60 ${featured ? "border-primary/40 ring-1 ring-primary/20" : ""} ${cardLayout}`}>
+      <Photo src={p.photo} video={p.video} alt={`Demo video for ${p.title}`} label={p.title} className={mediaLayout} fillVideo={fillVideo} naturalVideo={naturalVideo} coverVideo={coverVideo} research={p.research} />
+      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            {p.category && (
+              <p className={`mb-2 inline-flex rounded-full border px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] ${featured ? "border-primary/50 bg-primary/10 text-primary" : "border-border text-muted-foreground"}`}>
+                {featured ? `Featured · ${p.category}` : p.category}
+              </p>
+            )}
+            <h3 className={`font-display uppercase leading-tight tracking-wide ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{p.title}</h3>
+          </div>
+          <span className="shrink-0 font-display text-2xl text-primary" aria-hidden="true">{String(n).padStart(2, "0")}</span>
+        </div>
+        <p className="text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+        {p.mine && <p className="border-l-2 border-primary pl-3 text-sm leading-relaxed">{p.mine}</p>}
         <Tags tags={p.tags} />
-        {p.link && <CodeLink href={p.link} />}
+        <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${naturalVideo ? "pt-1" : "mt-auto pt-1"}`}>
+          {p.link ? (
+            <a href={p.link} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+              <Github className="h-4 w-4" aria-hidden="true" /> View code
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only"> for {p.title}</span>
+            </a>
+          ) : !p.report ? (
+            <span className="font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground">Code not public</span>
+          ) : null}
+          {p.report && (
+            <a href={p.report} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+              <FileText className="h-4 w-4" aria-hidden="true" /> Read report
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only"> for {p.title}</span>
+            </a>
+          )}
+        </div>
       </div>
     </article>
-  )
-}
-
-function ProjectRow({ p, n }) {
-  return (
-    <li className="row">
-      <span className="pixel pink">{String(n).padStart(2, '0')}</span>
-      <div>
-        <h3>{p.title}</h3>
-        <p className="muted">{p.text}</p>
-        {p.mine && <p>{p.mine}</p>}
-        <Tags tags={p.tags} />
-      </div>
-      {p.link ? <CodeLink href={p.link} /> : <span className="pixel tiny muted">PRIVATE</span>}
-    </li>
-  )
+  );
 }
 
 export default function App() {
   return (
-    <>
-      <header className="header">
-        <div className="wrap bar">
-          <a href="#top" className="pixel brand">SARA<span className="pink">.M</span></a>
-          <nav aria-label="Main">
-            <a href="#about">ABOUT</a>
-            <a href="#experience" className="hide-sm">EXPERIENCE</a>
-            <a href="#projects">PROJECTS</a>
-            <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a>
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
+          <a href="#top" className="font-display text-lg uppercase tracking-wider">Sara<span className="text-primary">.</span>M</a>
+          <nav aria-label="Main" className="flex items-center gap-4 sm:gap-6">
+            {nav.map(([label, href], i) => (
+              <a key={href} href={href} className={`font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground ${i === 0 || i === 4 ? "" : "hidden md:inline"}`}>{label}</a>
+            ))}
           </nav>
         </div>
       </header>
 
       <main id="top">
-        <section className="wrap hero">
-          <div>
-            <p className="pixel small lavender">FINAL-YEAR CS STUDENT · OSLO, NO</p>
-            <h1>Sara<br />Mohammedi</h1>
-            <p className="muted lead">{profile.lead}</p>
-            <div className="buttons">
-              <a href="#projects" className="btn primary">SEE MY PROJECTS</a>
-              <a href={profile.github} target="_blank" rel="noopener" className="btn"><Icon name="github" /> GITHUB</a>
-              <a href="#contact" className="btn">CONTACT</a>
+        {/* Hero */}
+        <section className="relative overflow-hidden border-b border-border">
+          <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-4 select-none whitespace-nowrap text-center font-display text-[clamp(5rem,20vw,15rem)] uppercase leading-none text-secondary">Developer</p>
+          <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 pb-14 pt-28 sm:pt-36 lg:grid-cols-2 lg:items-end lg:gap-8">
+            <div className="min-w-0">
+              <p className="font-script text-5xl text-primary sm:text-6xl">Hello, I'm</p>
+              <h1 className="mt-1 font-display text-5xl uppercase leading-[1.05] tracking-wide sm:text-6xl">
+                Sara Mohammedi
+              </h1>
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">{profile.lead}</p>
+              <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest">
+                <MapPin className="h-4 w-4 text-primary" aria-hidden="true" /> Based in Oslo, Norway
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="#projects" className={btnPrimary}>See my projects</a>
+                <a href={profile.github} target="_blank" rel="noopener" className={btnOutline}><Github className="h-4 w-4" aria-hidden="true" /> GitHub</a>
+              </div>
             </div>
-          </div>
-
-          <aside className="card player">
-            <p className="pixel tiny muted">PLAYER 01</p>
-            <div className="avatar">
-              <img src={cvPhoto} alt="Sara Mohammedi" />
-            </div>
-            <p><span className="pixel tiny muted">CLASS </span>Developer · Pilates instructor</p>
-            <dl className="stats">
-              {stats.map((s) => (
-                <div key={s.k}>
-                  <dt className="pixel tiny muted" title={s.label}>{s.k}</dt>
-                  <dd>
-                    <span className="bar-cells" aria-hidden="true">
-                      {Array.from({ length: 10 }, (_, i) => <span key={i} className={i < s.v ? 'on' : ''} />)}
-                    </span>
-                    <span className="muted stat-label">{s.label}</span>
-                  </dd>
-                </div>
+            <ul className="space-y-4 text-base sm:text-lg lg:pb-4 lg:pl-6">
+              {["Final-year B.Sc. in computer science", "Java, C#, .NET and React", "Hackathon winner 2025", "Open to internships and junior roles"].map((t) => (
+                <li key={t} className="flex gap-3"><Spark /> {t}</li>
               ))}
-            </dl>
-            <p className="pixel tiny muted">INSERT COIN <span className="blink pink">▮</span></p>
-          </aside>
-        </section>
-
-        <section className="wrap">
-          <div className="card hover achievement">
-            <div className="badge"><Icon name="star" /></div>
-            <div>
-              <p className="pixel tiny lavender">ACHIEVEMENT UNLOCKED</p>
-              <h2 className="h-small">{hackathon.title}</h2>
-              <p className="pixel tiny muted">{hackathon.event}</p>
-            </div>
-            <p className="muted">{hackathon.text}</p>
+            </ul>
           </div>
         </section>
 
-        <Section id="about" label="01 · CHARACTER" title="About me">
-          <div className="grid-2">
-            <div className="card pad">
-              <h3 className="pixel small cyan">PROFESSIONAL</h3>
-              {about.professional.map((t) => <p key={t} className="muted">{t}</p>)}
-            </div>
-            <div className="card pad">
-              <h3 className="pixel small lavender">PERSONAL</h3>
-              {about.personal.map((t) => <p key={t} className="muted">{t}</p>)}
+        {/* About */}
+        <section id="about" className="scroll-mt-20 border-y border-border bg-card">
+          <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            <div className="max-w-5xl">
+              <p className={eyebrow}>Get to know me</p>
+              <h2 className={`${heading} mt-2`}>About me</h2>
+              <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {[...about.professional, ...about.personal].map((t) => <p key={t}>{t}</p>)}
+              </div>
+              <ul aria-label="Interests" className="mt-6 flex flex-wrap gap-x-3 gap-y-4">
+                {interests.map(({ label, Icon }) => (
+                  <li key={label} className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm text-foreground">
+                    <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-          <ul className="chips" aria-label="Outside of code">
-            {beyond.map((b) => <li key={b}>{b}</li>)}
-          </ul>
-        </Section>
+        </section>
 
-        <Section id="experience" label="02 · QUEST LOG" title="Experience">
-          <div className="grid-3">
+        {/* Projects */}
+        <section id="projects" className="mx-auto w-full max-w-7xl scroll-mt-20 px-5 pt-16 pb-8 sm:px-8 sm:pt-20 sm:pb-10">
+          <p className={eyebrow}>What I've built</p>
+          <h2 className={`${heading} mt-2`}>Selected projects <Spark /></h2>
+          <div className="mt-8 space-y-5">
+            {featuredProjects.map((p) => (
+              <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} featured />
+            ))}
+            <div className="grid gap-5 sm:grid-cols-2">
+              {sideBySideProjects.map((p) => (
+                <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} />
+              ))}
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_1.1fr]">
+              {threeUpProjects.map((p) => (
+                <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} />
+              ))}
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {otherProjects.map((p) => (
+                <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-4 rounded-xl border border-primary/70 bg-primary/10 p-6 ring-2 ring-primary/30 shadow-lg shadow-primary/10 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-primary/70 bg-primary/10"><Trophy className="h-6 w-6 text-primary" aria-hidden="true" /></span>
+            <div className="min-w-0">
+              <h3 className="font-display text-2xl uppercase tracking-wide text-primary">{hackathon.title}</h3>
+              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{hackathon.event}</p>
+            </div>
+            <p className="text-base leading-relaxed text-secondary-foreground sm:ml-auto sm:max-w-sm sm:text-lg">{hackathon.text}</p>
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section id="experience" className="mx-auto w-full max-w-6xl scroll-mt-20 px-5 pt-8 pb-16 sm:pt-10 sm:pb-20">
+          <p className={eyebrow}>Where I've been</p>
+          <h2 className={`${heading} mt-2`}>Experience</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
             {Object.entries(experience).map(([group, items]) => (
-              <div key={group} className="card pad">
-                <h3 className="pixel small cyan">{group.toUpperCase()}</h3>
-                <ol className="timeline">
-                  {items.map((e) => {
-                    const active = e.when.includes('now')
-                    return (
-                      <li key={e.role + e.org} className={active ? 'active' : ''}>
-                        <p className="strong">{e.role}</p>
-                        {e.org && <p className="muted">{e.org}</p>}
-                        {e.when && (
-                          <p className="pixel tiny muted">
-                            {e.when.toUpperCase()} {active && <span className="pink">· ACTIVE</span>}
-                          </p>
-                        )}
-                      </li>
-                    )
-                  })}
+              <div key={group} className="flex flex-col">
+                <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-primary">{group}</h3>
+                <ol className="space-y-6 border-l border-input pl-6 md:flex md:flex-1 md:flex-col md:justify-between md:space-y-0">
+                  {items.map((e) => (
+                    <li key={e.role + e.org} className="relative">
+                      <span aria-hidden="true" className="absolute -left-[32px] top-1 h-3.5 w-3.5 rounded-full border border-primary bg-primary" />
+                      <p className="font-semibold">{e.role}</p>
+                      {e.org && <p className="text-sm text-muted-foreground">{e.org}</p>}
+                      {e.when && <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground">{e.when}</p>}
+                    </li>
+                  ))}
                 </ol>
               </div>
             ))}
           </div>
-        </Section>
+        </section>
 
-        <Section id="projects" label="03 · MISSIONS" title="Projects">
-          <FeaturedProject p={projects[0]} />
-          <ol className="rows">
-            {projects.slice(1).map((p, i) => <ProjectRow key={p.title} p={p} n={i + 2} />)}
-          </ol>
-          <h3 className="pixel small cyan sub">CO-OP MISSIONS · TEAM PROJECTS</h3>
-          <ol className="rows">
-            {teamProjects.map((p, i) => <ProjectRow key={p.title} p={p} n={i + 1} />)}
-          </ol>
-          <p className="muted">
-            <strong className="fg">Under construction:</strong> more side projects are on the way.
-            Follow along on my <a href={profile.github} target="_blank" rel="noopener">GitHub</a>.
-          </p>
-        </Section>
-
-        <Section id="skills" label="04 · SKILL TREE" title="Skills">
-          <h3 className="pixel small cyan">TECHNICAL SKILLS</h3>
-          <dl className="card skills">
-            {Object.entries(technicalSkills).map(([k, v]) => (
-              <div key={k}>
-                <dt className="pixel tiny muted">{k.toUpperCase()}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <h3 className="pixel small cyan sub">SOFT SKILLS</h3>
-          <ul className="soft">
-            {softSkills.map((s) => <li key={s} className="card">{s}</li>)}
-          </ul>
-        </Section>
+        {/* Skills */}
+        <section id="skills" className="scroll-mt-20 border-y border-border bg-card">
+          <div className="mx-auto grid w-full max-w-screen-2xl items-stretch gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.4fr_1fr]">
+            <div className="rounded-xl border border-border bg-background p-5 sm:p-7">
+              <p className={eyebrow}>Toolbox</p>
+              <h2 className={`${heading} mt-2`}>Technical skills</h2>
+              <dl className="mt-8 space-y-8">
+                {Object.entries(technicalSkills).map(([k, v]) => (
+                  <div key={k}><dt className="mb-2.5 text-sm font-semibold">{k}</dt><dd><Tags tags={v} className="gap-y-3" /></dd></div>
+                ))}
+              </dl>
+            </div>
+            <div className="rounded-xl border border-border bg-background p-5 sm:p-7">
+              <p className={eyebrow}>How I work</p>
+              <h2 className={`${heading} mt-2`}>Soft skills</h2>
+              <ul className="mt-8 space-y-2.5">
+                {softSkills.map((s) => (
+                  <li key={s} className="flex items-start gap-3 rounded-lg border border-border bg-card px-3 py-2.5 text-sm leading-relaxed sm:text-base">
+                    <Spark /> {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer id="contact" className="footer">
-        <div className="wrap sec">
-          <Label>05 · CONTACT</Label>
-          <h2>Let's talk</h2>
-          <p className="muted">Email is the quickest way to reach me.</p>
-          <div className="buttons">
-            <a href={`mailto:${profile.email}`} className="btn primary"><Icon name="mail" /> {profile.email}</a>
-            <a href={profile.linkedin} target="_blank" rel="noopener" className="btn"><Icon name="linkedin" /> LINKEDIN</a>
-            <a href={profile.github} target="_blank" rel="noopener" className="btn"><Icon name="github" /> GITHUB</a>
+      {/* Contact */}
+      <footer id="contact" className="mx-auto w-full max-w-screen-2xl scroll-mt-20 px-5 pb-2 pt-10 sm:px-8 sm:pb-3 sm:pt-12">
+        <div className="grid gap-8 text-left md:grid-cols-2 md:gap-16">
+          <div>
+            <h2 className="font-display text-3xl uppercase tracking-wide sm:text-4xl">Let's work<br />together <Spark /></h2>
+            <p className="mt-3 max-w-sm text-xs leading-relaxed text-muted-foreground sm:text-sm">I'm looking for internship and junior developer roles. Email is the quickest way to reach me.</p>
           </div>
-          <p className="pixel tiny muted copy">© 2026 SARA MOHAMMEDI · GAME OVER? NEVER.</p>
+          <ul className="space-y-4 md:mr-12 md:justify-self-end">
+            {[
+              { Icon: Mail, text: profile.email, href: `mailto:${profile.email}` },
+              { Icon: Linkedin, text: "LinkedIn", href: profile.linkedin },
+              { Icon: Github, text: "GitHub", href: profile.github },
+            ].map(({ Icon, text, href }) => (
+              <li key={text}>
+                <a href={href} target={href.startsWith("mailto") ? undefined : "_blank"} rel="noopener" className="group flex items-center gap-3 break-all text-xs sm:text-sm">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-primary/60 transition-colors group-hover:bg-accent"><Icon className="h-4 w-4 text-primary" aria-hidden="true" /></span>
+                  <span className="underline-offset-4 group-hover:underline">{text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+        <p className="mt-8 border-t border-border pt-4 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">© 2026 Sara Mohammedi</p>
       </footer>
-    </>
-  )
+    </div>
+  );
 }
