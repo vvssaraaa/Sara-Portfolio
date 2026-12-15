@@ -172,7 +172,8 @@ export default function App() {
               <h1 className="mt-2 font-display text-4xl uppercase leading-[1.05] tracking-wide sm:text-5xl">
                 Sara Mohammedi
               </h1>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">{profile.lead}</p>
+              <p className="mt-2 text-base font-semibold text-primary sm:text-lg">Software developer</p>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">{profile.lead}</p>
               <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest">
                 <MapPin className="h-4 w-4 text-primary" aria-hidden="true" /> Based in Oslo, Norway
               </p>
@@ -312,7 +313,17 @@ export default function App() {
             ))}
           </ul>
         </div>
-        <p className="mt-8 border-t border-border pt-4 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">© 2026 Sara Mohammedi</p>
+        <p className="mt-8 border-t border-border pt-4 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">
+          © 2026 Sara Mohammedi <span aria-hidden="true">·</span> Background image:{" "}
+          <a
+            href="https://www.magnific.com/free-ai-image/pixel-art-style-floral-garden-illustration_187476731.htm"
+            target="_blank"
+            rel="noopener"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            Magnific
+          </a>
+        </p>
       </footer>
     </div>
   );
