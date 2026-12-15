@@ -18,9 +18,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system: dark editorial portfolio in a wine-red palette.
- * Surfaces use the palette steps; text and the rose highlight are lightened
- * so every text/background pair passes WCAG AA.
+ * Design system: dark editorial portfolio in a burgundy, plum, and forest palette.
+ * Light text and rose accents keep the dark palette readable.
  */
 
 @theme inline {
@@ -72,38 +71,38 @@
 
 :root {
   --radius: 0.75rem;
-  --background: #1d0307;
-  --foreground: #fbedee;
-  --card: #26050a;
-  --card-foreground: #fbedee;
-  --popover: #26050a;
-  --popover-foreground: #fbedee;
-  --primary: #f08a9b;
-  --primary-foreground: #1d0307;
-  --secondary: #4a111a;
-  --secondary-foreground: #fbedee;
-  --muted: #32080f;
-  --muted-foreground: #e0bcc2;
-  --accent: #631f2a;
-  --accent-foreground: #fbedee;
-  --destructive: #ff8a7a;
-  --destructive-foreground: #1d0307;
-  --border: #561721;
-  --input: #792f3a;
-  --ring: #f08a9b;
-  --chart-1: #f08a9b;
-  --chart-2: #792f3a;
-  --chart-3: #6c2631;
-  --chart-4: #561721;
-  --chart-5: #3e0c14;
-  --sidebar: #26050a;
-  --sidebar-foreground: #fbedee;
-  --sidebar-primary: #f08a9b;
-  --sidebar-primary-foreground: #1d0307;
-  --sidebar-accent: #32080f;
-  --sidebar-accent-foreground: #fbedee;
-  --sidebar-border: #561721;
-  --sidebar-ring: #f08a9b;
+  --background: #1e0502;
+  --foreground: #f7e9e9;
+  --card: #2e0307;
+  --card-foreground: #f7e9e9;
+  --popover: #39040e;
+  --popover-foreground: #f7e9e9;
+  --primary: #d9a2ad;
+  --primary-foreground: #1e0502;
+  --secondary: #3b1109;
+  --secondary-foreground: #f7e9e9;
+  --muted: #39040e;
+  --muted-foreground: #dfc5c8;
+  --accent: #693440;
+  --accent-foreground: #f7e9e9;
+  --destructive: #e9938a;
+  --destructive-foreground: #1e0502;
+  --border: #693440;
+  --input: #693440;
+  --ring: #d9a2ad;
+  --chart-1: #d9a2ad;
+  --chart-2: #693440;
+  --chart-3: #3c0d17;
+  --chart-4: #3b1109;
+  --chart-5: #0a1a02;
+  --sidebar: #130216;
+  --sidebar-foreground: #f7e9e9;
+  --sidebar-primary: #d9a2ad;
+  --sidebar-primary-foreground: #1e0502;
+  --sidebar-accent: #3b1109;
+  --sidebar-accent-foreground: #f7e9e9;
+  --sidebar-border: #693440;
+  --sidebar-ring: #d9a2ad;
 }
 
 @layer base {
@@ -119,8 +118,18 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    background-image: radial-gradient(120% 60rem at 50% 0%, #3e0c14 0%, transparent 60%);
+    background-image:
+      radial-gradient(80rem 50rem at 100% 18%, rgb(10 26 2 / 0.78) 0%, transparent 74%),
+      radial-gradient(68rem 46rem at 0% 72%, rgb(5 15 0 / 0.45) 0%, transparent 72%),
+      radial-gradient(75rem 55rem at 0% 38%, #130216 0%, transparent 72%),
+      linear-gradient(145deg, #1e0502 0%, #2e0307 55%, #130216 100%);
     background-repeat: no-repeat;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      background-attachment: fixed;
+    }
   }
 
   :focus-visible {
