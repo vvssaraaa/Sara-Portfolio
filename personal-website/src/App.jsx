@@ -1,4 +1,5 @@
-import { ArrowUpRight, BookMarked, BookOpen, Clapperboard, Code2, Dumbbell, FileText, Flower2, Gamepad2, Github, Linkedin, Mail, MapPin, PenLine, Trophy } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, BookMarked, BookOpen, Clapperboard, Code2, Dumbbell, FileText, Flower2, Gamepad2, Github, Linkedin, Mail, MapPin, Maximize2, PenLine, Trophy, X } from "lucide-react";
 import { about, experience, hackathon, profile, projects, softSkills, teamProjects, technicalSkills } from "./data.js";
 
 const nav = [["About", "#about"], ["Projects", "#projects"], ["Experience", "#experience"], ["Skills", "#skills"], ["Contact", "#contact"]];
@@ -22,6 +23,7 @@ const interests = [
   { label: "Writing", Icon: PenLine },
   { label: "Weight training", Icon: Dumbbell },
   { label: "Yin yoga", Icon: Flower2 },
+  { label: "Pilates", Icon: Dumbbell },
   { label: "Anime", Icon: Clapperboard },
   { label: "Video games", Icon: Gamepad2 },
   { label: "Manga", Icon: BookMarked },
@@ -29,37 +31,60 @@ const interests = [
 
 const Spark = () => <span className="text-primary" aria-hidden="true">✦</span>;
 
+function DemoFrame({ className = "", label, onOpenDemo, children }) {
+  return (
+    <div className={`group relative overflow-hidden ${className}`}>
+      {children}
+      {onOpenDemo && (
+        <button
+          type="button"
+          onClick={onOpenDemo}
+          aria-label={`Open ${label} demo in a larger view`}
+          title="Enlarge demo"
+          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-background/85 text-foreground shadow-sm backdrop-blur transition-opacity duration-200 hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 motion-reduce:transition-none"
+        >
+          <Maximize2 className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** Shows a photo or demo video, with a placeholder when neither is available. */
-function Photo({ src, video, alt, label, className, fillVideo = false, naturalVideo = false, coverVideo = false, research = false, uniform = false }) {
+function Photo({ src, video, alt, label, className, fillVideo = false, naturalVideo = false, coverVideo = false, research = false, uniform = false, onOpenDemo }) {
   if (video && uniform) {
     return (
-      <div className={`relative aspect-[16/10] w-full overflow-hidden bg-card ${className}`}>
+      <DemoFrame className={`aspect-[16/10] w-full bg-card ${className}`} label={label} onOpenDemo={onOpenDemo}>
         <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-contain" />
-      </div>
+      </DemoFrame>
     );
   }
   if (video && naturalVideo) {
     return (
-      <div className={`relative aspect-[187/427] w-full overflow-hidden ${className}`}>
+      <DemoFrame className={`aspect-[187/427] w-full ${className}`} label={label} onOpenDemo={onOpenDemo}>
         <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-cover" />
-      </div>
+      </DemoFrame>
     );
   }
   if (video && fillVideo) {
     return (
-      <div className={`relative aspect-video w-full bg-black lg:aspect-auto ${className}`}>
+      <DemoFrame className={`aspect-video w-full bg-black lg:aspect-auto ${className}`} label={label} onOpenDemo={onOpenDemo}>
         <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-cover" />
-      </div>
+      </DemoFrame>
     );
   }
   if (video && coverVideo) {
-    return <video src={video} aria-label={alt} controls preload="metadata" playsInline className={`block h-auto w-full ${className}`} />;
+    return (
+      <DemoFrame className={className} label={label} onOpenDemo={onOpenDemo}>
+        <video src={video} aria-label={alt} controls preload="metadata" playsInline className="block h-auto w-full" />
+      </DemoFrame>
+    );
   }
   if (video) {
     return (
-      <div className={`relative aspect-[16/10] w-full bg-black ${className}`}>
+      <DemoFrame className={`aspect-[16/10] w-full bg-black ${className}`} label={label} onOpenDemo={onOpenDemo}>
         <video src={video} aria-label={alt} controls preload="metadata" playsInline className="absolute inset-0 h-full w-full object-contain" />
-      </div>
+      </DemoFrame>
     );
   }
   if (research) {
@@ -98,7 +123,7 @@ function Tags({ tags, className = "" }) {
   );
 }
 
-function ProjectCard({ p, n, featured = false, wide = false }) {
+function ProjectCard({ p, n, featured = false, wide = false, onOpenDemo }) {
   const fillVideo = p.videoLayout === "fill-left";
   const naturalVideo = p.videoLayout === "native-left";
   const coverVideo = p.videoLayout === "cover";
@@ -114,8 +139,8 @@ function ProjectCard({ p, n, featured = false, wide = false }) {
       : "aspect-[16/10]";
 
   return (
-    <article className={`scroll-mt-20 flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/60 ${featured ? "border-primary/40 ring-1 ring-primary/20" : ""} ${cardLayout}`}>
-      <Photo src={p.photo} video={p.video} alt={`Demo video for ${p.title}`} label={p.title} className={mediaLayout} fillVideo={fillVideo} naturalVideo={naturalVideo} coverVideo={coverVideo} research={p.research} />
+    <article className={`scroll-mt-20 flex flex-col overflow-hidden rounded-xl border border-primary/30 bg-secondary/60 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/80 hover:shadow-md hover:shadow-primary/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${featured ? "border-primary/70 ring-1 ring-primary/30 shadow-md shadow-primary/10" : ""} ${cardLayout}`}>
+      <Photo src={p.photo} video={p.video} alt={`Demo video for ${p.title}`} label={p.title} className={mediaLayout} fillVideo={fillVideo} naturalVideo={naturalVideo} coverVideo={coverVideo} research={p.research} onOpenDemo={p.video && onOpenDemo ? () => onOpenDemo(p) : undefined} />
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -155,6 +180,16 @@ function ProjectCard({ p, n, featured = false, wide = false }) {
 }
 
 export default function App() {
+  const [expandedDemo, setExpandedDemo] = useState(null);
+  const demoDialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = demoDialogRef.current;
+    if (!dialog) return;
+    if (expandedDemo && !dialog.open) dialog.showModal();
+    if (!expandedDemo && dialog.open) dialog.close();
+  }, [expandedDemo]);
+
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
@@ -169,18 +204,19 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border">
+        {/* Landing */}
+        <section className="relative isolate overflow-hidden border-b border-border">
           <img
             src="/images/floral-garden-background.webp"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_58%] opacity-20"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_58%] opacity-25"
           />
-          <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-14 pt-20 sm:pt-28">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/75 via-background/45 to-background/80" aria-hidden="true" />
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-16">
             <div className="min-w-0">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Hello, I'm</p>
-              <h1 className="mt-2 font-display text-4xl uppercase leading-[1.05] tracking-wide sm:text-5xl">
+              <h1 className="mt-2 font-display text-4xl uppercase leading-[1.05] tracking-wide sm:text-5xl lg:text-6xl">
                 Sara Mohammedi
               </h1>
               <p className="mt-2 text-base font-semibold text-primary sm:text-lg">Software developer</p>
@@ -193,27 +229,25 @@ export default function App() {
                 <a href={profile.github} target="_blank" rel="noopener" className={btnOutline}><Github className="h-4 w-4" aria-hidden="true" /> GitHub</a>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* About */}
-        <section id="about" className="scroll-mt-20 border-y border-border bg-card">
-          <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-            <div className="max-w-5xl">
+            <aside id="about" className="scroll-mt-20 rounded-2xl border border-primary/35 bg-card/85 p-5 shadow-xl shadow-black/20 backdrop-blur-md sm:p-7">
               <p className={eyebrow}>Get to know me</p>
-              <h2 className={`${heading} mt-2`}>About me</h2>
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <h2 className="mt-2 font-display text-3xl uppercase tracking-wide sm:text-4xl">About me</h2>
+              <div className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {[...about.professional, ...about.personal].map((t) => <p key={t}>{t}</p>)}
               </div>
-              <ul aria-label="Interests" className="mt-6 flex flex-wrap gap-x-3 gap-y-4">
+              <div className="mt-6 border-t border-border pt-5">
+                <p className="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-primary">Things I enjoy</p>
+                <ul aria-label="Interests" className="flex flex-wrap gap-2">
                 {interests.map(({ label, Icon }) => (
-                  <li key={label} className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm text-foreground">
-                    <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs text-foreground sm:text-sm">
+                    <Icon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                     {label}
                   </li>
                 ))}
-              </ul>
-            </div>
+                </ul>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -223,20 +257,20 @@ export default function App() {
           <h2 className={`${heading} mt-2`}>Selected projects <Spark /></h2>
           <div className="mt-8 space-y-5">
             {featuredProjects.map((p) => (
-              <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} featured />
+              <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} featured onOpenDemo={setExpandedDemo} />
             ))}
             <div className="grid gap-5 sm:grid-cols-2">
               {sideBySideProjects.map((p) => (
-                <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} />
+                <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} onOpenDemo={setExpandedDemo} />
               ))}
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {otherProjects.map((p) => (
-                <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} />
+                <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} onOpenDemo={setExpandedDemo} />
               ))}
             </div>
             {researchProjects.map((p) => (
-              <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} wide />
+              <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} wide onOpenDemo={setExpandedDemo} />
             ))}
           </div>
 
@@ -299,6 +333,56 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      <dialog
+        ref={demoDialogRef}
+        aria-label={expandedDemo ? `${expandedDemo.title} demo` : "Project demo"}
+        onCancel={(event) => {
+          event.preventDefault();
+          setExpandedDemo(null);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setExpandedDemo(null);
+          }
+        }}
+        onClose={() => setExpandedDemo(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="fixed inset-0 m-auto max-h-[90vh] w-[min(94vw,960px)] max-w-none overflow-hidden rounded-xl border border-primary/50 bg-card p-0 text-foreground shadow-2xl backdrop:bg-background/80 backdrop:backdrop-blur-sm"
+      >
+        {expandedDemo && (
+          <div>
+            <div className="flex items-center justify-between gap-4 border-b border-border p-4 sm:px-5">
+              <div>
+                <p className={eyebrow}>Project demo</p>
+                <h2 className="mt-1 font-display text-xl uppercase tracking-wide">{expandedDemo.title}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => demoDialogRef.current?.close()}
+                aria-label={`Close ${expandedDemo.title} demo`}
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="grid max-h-[75vh] place-items-center bg-black">
+              <video
+                key={expandedDemo.video}
+                src={expandedDemo.video}
+                aria-label={`${expandedDemo.title} demo`}
+                controls
+                preload="metadata"
+                playsInline
+                className="block max-h-[75vh] max-w-full w-auto object-contain"
+              />
+            </div>
+          </div>
+        )}
+      </dialog>
 
       {/* Contact */}
       <footer id="contact" className="mx-auto w-full max-w-screen-2xl scroll-mt-20 px-5 pb-2 pt-10 sm:px-8 sm:pb-3 sm:pt-12">
