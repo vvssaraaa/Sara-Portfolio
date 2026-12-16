@@ -82,7 +82,7 @@ export const teamProjects = [
     featured: true,
     tags: "C#, ASP.NET MVC, ASP.NET API, EF Core, SQLite, React",
     link: "https://github.com/vvssaraaa/JavaPunk-Code-Runners",
-    text: "A pixel-art, cyberpunk-themed quiz game that teaches Java. A run is ten questions that get harder as you go, ending in a boss question, and your points unlock new modules. Built as a group exam project in two versions: an ASP.NET MVC app and an ASP.NET API with a React front end.",
+    text: "A pixel-art, cyberpunk-themed quiz game that teaches Java. A run is ten questions and your points unlock new modules. Built as a group exam project in two versions: an ASP.NET MVC app and an ASP.NET API with a React front end.",
     mine: "My part: quiz logic, exam mode, answer shuffling, user scoring, and error handling and logging.",
   },
   {
