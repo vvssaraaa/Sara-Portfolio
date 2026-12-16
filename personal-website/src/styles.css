@@ -70,6 +70,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --radius: 0.75rem;
   --background: #1e0502;
   --foreground: #f7e9e9;
@@ -103,6 +104,67 @@
   --sidebar-accent-foreground: #f7e9e9;
   --sidebar-border: #693440;
   --sidebar-ring: #d9a2ad;
+}
+[data-theme="day"] {
+  color-scheme: light;
+  --background: #fbeeea;
+  --foreground: #2e0307;
+  --card: #fff6f3;
+  --card-foreground: #2e0307;
+  --popover: #fff6f3;
+  --popover-foreground: #2e0307;
+  --primary: #8a2f45;
+  --primary-foreground: #fff6f3;
+  --secondary: #f5dcd8;
+  --secondary-foreground: #2e0307;
+  --muted: #f3dfdb;
+  --muted-foreground: #6b3b44;
+  --accent: #ecc9ce;
+  --accent-foreground: #2e0307;
+  --border: #d9a2ad;
+  --input: #d9a2ad;
+  --ring: #8a2f45;
+}
+
+[data-theme="day"] body {
+  background-image: linear-gradient(145deg, #fbeeea 0%, #fff6f3 55%, #f5dcd8 100%);
+}
+
+.theme-art {
+  display: block;
+  background-image: var(--art-dark);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+[data-theme="day"] .theme-art {
+  background-image: var(--art-light);
+}
+
+.hero-background {
+  background-image: var(--hero-image-night);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+[data-theme="day"] .hero-background {
+  background-image: var(--hero-image-day);
+}
+
+.experience-blossom {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 25%, transparent);
+  color: var(--primary);
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 @layer base {
@@ -141,4 +203,8 @@
     background: var(--primary);
     color: var(--primary-foreground);
   }
+}
+/* Smooth theme switch (class is added for 0.7s on toggle) */
+.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
+  transition: background-color .6s ease, color .6s ease, border-color .6s ease, fill .6s ease !important;
 }

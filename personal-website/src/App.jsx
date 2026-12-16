@@ -1,6 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookMarked, BookOpen, Clapperboard, Code2, Dumbbell, FileText, Flower2, Gamepad2, Github, Linkedin, Mail, MapPin, Maximize2, PenLine, Trophy, X } from "lucide-react";
 import { about, experience, hackathon, profile, projects, softSkills, teamProjects, technicalSkills } from "./data.js";
+import bellDay from "./assets/bell-light.gif";
+import bellNight from "./assets/bell-dark.gif";
+import codeButtonDay from "./assets/code-button-light.png";
+import codeButtonNight from "./assets/code-button-dark.png";
+import dividerTwoDay from "./assets/divider-2-light.png";
+import dividerTwoNight from "./assets/divider-2-dark.png";
+import dividerMountainDay from "./assets/divider-mountain-light.png";
+import dividerMountainNight from "./assets/divider-mountain-dark.png";
+import mountainIconDay from "./assets/mountain-icon-light.png";
+import mountainIconNight from "./assets/mountain-icon-dark.png";
+import trainDay from "./assets/hero-train-day.gif";
+import trainNight from "./assets/hero-train-night.gif";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const nav = [["About", "#about"], ["Projects", "#projects"], ["Experience", "#experience"], ["Skills", "#skills"], ["Contact", "#contact"]];
 
@@ -30,6 +43,19 @@ const interests = [
 ];
 
 const Spark = () => <span className="text-primary" aria-hidden="true">✦</span>;
+
+function ThemeArt({ dark, light, className = "" }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`theme-art ${className}`}
+      style={{
+        "--art-dark": `url("${dark}")`,
+        "--art-light": `url("${light}")`,
+      }}
+    />
+  );
+}
 
 function DemoFrame({ className = "", label, onOpenDemo, children }) {
   return (
@@ -194,25 +220,32 @@ export default function App() {
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-          <a href="#top" className="font-display text-lg uppercase tracking-wider">Sara<span className="text-primary">.</span>M</a>
-          <nav aria-label="Main" className="flex items-center gap-4 sm:gap-6">
-            {nav.map(([label, href], i) => (
-              <a key={href} href={href} className={`font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground ${i === 0 || i === 4 ? "" : "hidden md:inline"}`}>{label}</a>
-            ))}
-          </nav>
+          <a href="#top" className="flex shrink-0 items-center gap-2 font-display text-lg uppercase tracking-wider">
+            <ThemeArt dark={mountainIconNight} light={mountainIconDay} className="h-8 w-8" />
+            <span>Sara<span className="text-primary">.</span>M</span>
+          </a>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <nav aria-label="Main" className="flex items-center gap-4 sm:gap-6">
+              {nav.map(([label, href], i) => (
+                <a key={href} href={href} className={`font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground ${i === 0 || i === 4 ? "" : "hidden md:inline"}`}>{label}</a>
+              ))}
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
       <main id="top">
         {/* Landing */}
-        <section className="relative isolate overflow-hidden border-b border-border">
-          <img
-            src={`${import.meta.env.BASE_URL}images/floral-garden-background.webp`}
-            alt=""
+        <section className="relative isolate overflow-hidden">
+          <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_58%] opacity-25"
+            className="hero-background pointer-events-none absolute inset-0"
+            style={{
+              "--hero-image-day": `url("${trainDay}")`,
+              "--hero-image-night": `url("${trainNight}")`,
+            }}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/75 via-background/45 to-background/80" aria-hidden="true" />
           <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-16">
             <div className="min-w-0">
               <p className="font-mono text-xs uppercase tracking-[0.5em] text-primary">Hello, I'm</p>
@@ -224,7 +257,10 @@ export default function App() {
                 <MapPin className="h-4 w-4 text-primary" aria-hidden="true" /> Based in Oslo, Norway
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#projects" className={btnPrimary}>See my projects</a>
+                <a href="#projects" className={btnPrimary}>
+                  <ThemeArt dark={codeButtonNight} light={codeButtonDay} className="h-6 w-6" />
+                  See my projects
+                </a>
                 <a href={profile.github} target="_blank" rel="noopener" className={btnOutline}><Github className="h-5 w-5" aria-hidden="true" /> GitHub</a>
               </div>
             </div>
@@ -257,10 +293,21 @@ export default function App() {
           </div>
         </section>
 
+        <div className="px-5 py-5 sm:px-8">
+          <ThemeArt dark={dividerMountainNight} light={dividerMountainDay} className="mx-auto aspect-[100/7] w-full max-w-4xl" />
+        </div>
+
         {/* Projects */}
         <section id="projects" className="mx-auto w-full max-w-7xl scroll-mt-20 px-5 pt-16 pb-8 sm:px-8 sm:pt-20 sm:pb-10">
-          <p className={eyebrow}>What I've built</p>
-          <h2 className={`${heading} mt-2`}>Selected projects <Spark /></h2>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className={eyebrow}>What I've built</p>
+              <h2 className={`${heading} mt-2 flex flex-wrap items-center gap-x-3`}>
+                <span>Selected projects</span>
+                <ThemeArt dark={bellNight} light={bellDay} className="h-12 w-10 shrink-0 sm:h-14 sm:w-12" />
+              </h2>
+            </div>
+          </div>
           <div className="mt-8 space-y-5">
             {featuredProjects.map((p) => (
               <ProjectCard key={p.title} p={p} n={allProjects.indexOf(p) + 1} featured onOpenDemo={setExpandedDemo} />
@@ -293,7 +340,10 @@ export default function App() {
         {/* Experience */}
         <section id="experience" className="mx-auto w-full max-w-6xl scroll-mt-20 px-5 pt-8 pb-16 sm:pt-10 sm:pb-20">
           <p className={eyebrow}>Where I've been</p>
-          <h2 className={`${heading} mt-2`}>Experience</h2>
+          <h2 className={`${heading} mt-2 flex items-center gap-3`}>
+            <span>Experience</span>
+            <span aria-hidden="true" className="experience-blossom">✿</span>
+          </h2>
           <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
             {Object.entries(experience).map(([group, items]) => (
               <div key={group} className="flex flex-col">
@@ -313,9 +363,13 @@ export default function App() {
           </div>
         </section>
 
+        <div className="bg-card px-5 pt-5 sm:px-8">
+          <ThemeArt dark={dividerTwoNight} light={dividerTwoDay} className="mx-auto aspect-[100/7] w-full max-w-4xl" />
+        </div>
+
         {/* Skills */}
-        <section id="skills" className="scroll-mt-20 border-y border-border bg-card">
-          <div className="mx-auto grid w-full max-w-screen-2xl items-stretch gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.4fr_1fr]">
+        <section id="skills" className="scroll-mt-20 bg-card">
+          <div className="mx-auto grid w-full max-w-screen-2xl items-stretch gap-6 px-5 pt-12 pb-8 sm:px-8 sm:pt-14 sm:pb-10 lg:grid-cols-[1.4fr_1fr]">
             <div className="rounded-xl border border-border bg-background p-5 sm:p-7">
               <p className={eyebrow}>Toolbox</p>
               <h2 className={`${heading} mt-2`}>Technical skills</h2>
@@ -338,6 +392,9 @@ export default function App() {
             </div>
           </div>
         </section>
+        <div className="bg-card px-5 py-5 sm:px-8">
+          <ThemeArt dark={dividerTwoNight} light={dividerTwoDay} className="mx-auto aspect-[100/7] w-full max-w-4xl" />
+        </div>
       </main>
 
       <dialog
@@ -413,15 +470,7 @@ export default function App() {
           </ul>
         </div>
         <p className="mt-8 border-t border-border pt-4 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">
-          © 2026 Sara Mohammedi <span aria-hidden="true">·</span> Background image:{" "}
-          <a
-            href="https://www.magnific.com/free-ai-image/pixel-art-style-floral-garden-illustration_187476731.htm"
-            target="_blank"
-            rel="noopener"
-            className="underline underline-offset-2 hover:text-foreground"
-          >
-            Magnific
-          </a>
+          © 2026 Sara Mohammedi
         </p>
       </footer>
     </div>
