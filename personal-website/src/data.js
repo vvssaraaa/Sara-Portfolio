@@ -18,7 +18,7 @@ export const hackathon = {
 export const about = {
   professional: [
     "I'm a final-year B.Sc. Computer Science student at Oslo Metropolitan University, interested in product development and project managament.",
-    "I learn by building side projects, join hackathons, and explore new tools. Lately, I've been learning TypeScript and Kotlin, and reading more about AI.",
+    "I learn by building side projects, attending hackathons, and exploring new tools. Lately, I've been learning TypeScript and Kotlin, and reading more about AI.",
   ],
   personal: [
     "Outside of coding, I enjoy reading and writing, strength training and yoga. I'm also into anime, video games, and manga",
