@@ -22,8 +22,7 @@ It provides an overview of my academic background, professional experience, tech
 - **Contact:** Ways to connect and get in touch.
 
 ## 🛠️ Built with:
-
-- React
-- JavaScript
-- HTML5
-- CSS3
+![html5](https://www.readmecodegen.com/api/social-icon?name=html5&size=96)
+![css3](https://www.readmecodegen.com/api/social-icon?name=css3&size=96)
+![react](https://www.readmecodegen.com/api/social-icon?name=react&size=96)
+![javascript](https://www.readmecodegen.com/api/social-icon?name=javascript&size=96)
